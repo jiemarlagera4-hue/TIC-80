@@ -155,16 +155,12 @@ android {
     }
 
     signingConfigs {
-
         release {
-           storeFile file(RELEASE_STORE_FILE)
-           // the passwords are secrets: the environment first (CI passes the
-           // repository secrets there), then a gradle property (-P…) for a
-           // local build. Neither is in the repository — see gradle.properties
-           storePassword signingSecret('RELEASE_STORE_PASSWORD')
-           keyAlias RELEASE_KEY_ALIAS
-           keyPassword signingSecret('RELEASE_KEY_PASSWORD')
-       }
+            storeFile signingConfigs.debug.storeFile
+            storePassword signingConfigs.debug.storePassword
+            keyAlias signingConfigs.debug.keyAlias
+            keyPassword signingConfigs.debug.keyPassword
+        }
     }
 
     buildTypes {
