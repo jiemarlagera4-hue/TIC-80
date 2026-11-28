@@ -1128,7 +1128,7 @@ jobs:
       - name: Build
         run: |
           git tag -f v1.5.0
-          keytool -genkey -v -keystore build/android-sokol/release.keystore -alias tic80 -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=TIC80,O=TIC80,C=US"
+          keytool -genkey -v -keystore build/android-sokol/release.keystore -alias alias_name -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=TIC80,O=TIC80,C=US"
           sed -i 's|--ks [^ ]*|--ks build/android-sokol/release.keystore|g' build/android-sokol/apk.sh
           export RELEASE_STORE_PASSWORD=android
           export RELEASE_KEY_PASSWORD=android
