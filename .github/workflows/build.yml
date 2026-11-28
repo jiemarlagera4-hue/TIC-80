@@ -1130,8 +1130,9 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
 
+          git fetch --tags --force
+          export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
 
           common=(-DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake"
                   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26
